@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Block direct access to the database file
+RewriteCond %{REQUEST_URI} \.sqlite$ [NC,OR]
+RewriteCond %{REQUEST_URI} \.sqlite-wal$ [NC,OR]
+RewriteCond %{REQUEST_URI} \.sqlite-shm$ [NC]
+RewriteRule ^ - [F,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [L]
