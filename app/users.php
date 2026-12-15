@@ -167,7 +167,9 @@ $users = $stmt->fetchAll();
 <header>
     <h1>Redirect Manager</h1>
     <nav>
+        <a href="/">Dashboard</a>
         <a href="/redirects">Redirects</a>
+        <a href="/redirects/create">Create Redirect</a>
         <a href="/users" aria-current="page">Admins</a>
         <a href="/account">Account</a>
         <a href="/logout" class="btn secondary" style="padding:0.4rem 0.8rem;">Sign out</a>

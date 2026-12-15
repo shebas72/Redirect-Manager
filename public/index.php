@@ -9,7 +9,7 @@ $requestUri = rawurldecode($requestUri);
 $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
 
 // Reserved slugs that must never be redirect targets
-$reservedSlugs = ['login', 'logout', 'redirects', 'users', 'account', 'assets', 'admin', 'api'];
+$reservedSlugs = ['login', 'logout', 'dashboard', 'redirects', 'redirects/create', 'users', 'account', 'assets', 'admin', 'api'];
 
 // Visitor slug route: handled BEFORE session, so visitors get no cookie
 if ($method === 'GET' && preg_match('#^/(.+)$#', $requestUri, $m)) {
@@ -51,7 +51,7 @@ check_admin_still_active();
 // Route table for admin area
 if ($requestUri === '/' || $requestUri === '/index.php') {
     if (is_signed_in()) {
-        require __DIR__ . '/../app/redirects.php';
+        require __DIR__ . '/../app/dashboard.php';
     } else {
         require __DIR__ . '/../app/views/login.php';
     }
@@ -69,7 +69,7 @@ if ($requestUri === '/login') {
             if (!empty($result['must_change_password'])) {
                 header('Location: /account?must=1');
             } else {
-                header('Location: /redirects');
+                header('Location: /');
             }
             exit;
         }
@@ -78,7 +78,7 @@ if ($requestUri === '/login') {
         exit;
     }
     if (is_signed_in()) {
-        header('Location: /redirects');
+        header('Location: /');
         exit;
     }
     require __DIR__ . '/../app/views/login.php';
@@ -95,8 +95,14 @@ if ($requestUri === '/logout') {
 require_sign_in();
 
 switch ($requestUri) {
+    case '/dashboard':
+        require __DIR__ . '/../app/dashboard.php';
+        break;
     case '/redirects':
         require __DIR__ . '/../app/redirects.php';
+        break;
+    case '/redirects/create':
+        require __DIR__ . '/../app/create-redirect.php';
         break;
     case '/users':
         require __DIR__ . '/../app/users.php';

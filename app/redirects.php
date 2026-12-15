@@ -1,51 +1,18 @@
 <?php
-// Redirect management: list, create, edit, disable, delete
+// Redirect management: list, edit, disable, delete
 declare(strict_types=1);
 
-$message = '';
-$messageType = '';
+$flash = $_SESSION['redirect_flash'] ?? null;
+unset($_SESSION['redirect_flash']);
+$message = is_array($flash) ? ($flash['message'] ?? '') : '';
+$messageType = is_array($flash) ? ($flash['type'] ?? '') : '';
 
 // Handle POST actions
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     require_csrf_post();
     $action = $_POST['action'] ?? '';
 
-    if ($action === 'create') {
-        $slug = strtolower(trim($_POST['slug'] ?? ''));
-        $url = trim($_POST['url'] ?? '');
-
-        // Validate slug
-        if (!preg_match('/^[a-z0-9_-]+$/', $slug)) {
-            $message = 'Slug must contain only letters, numbers, hyphens and underscores.';
-            $messageType = 'error';
-        } elseif (in_array($slug, ['login', 'logout', 'redirects', 'users', 'account', 'assets', 'admin', 'api'], true)) {
-            $message = 'That slug is reserved.';
-            $messageType = 'error';
-        } elseif (!preg_match('/^https?:\/\//i', $url)) {
-            $message = 'URL must start with http:// or https://.';
-            $messageType = 'error';
-        } else {
-            // Check not pointing to own domain
-            $host = parse_url($url, PHP_URL_HOST);
-            $ownHost = parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST);
-            if (is_string($host) && is_string($ownHost) && strcasecmp($host, $ownHost) === 0) {
-                $message = 'URL cannot point to your own domain.';
-                $messageType = 'error';
-            } else {
-                try {
-                    $stmt = $pdo->prepare(
-                        'INSERT INTO redirects (slug, url, created_by, updated_by) VALUES (?, ?, ?, ?)'
-                    );
-                    $stmt->execute([$slug, $url, $_SESSION['user_id'], $_SESSION['user_id']]);
-                    $message = 'Redirect created.';
-                    $messageType = 'success';
-                } catch (PDOException $e) {
-                    $message = 'That slug is already taken.';
-                    $messageType = 'error';
-                }
-            }
-        }
-    } elseif ($action === 'edit') {
+    if ($action === 'edit') {
         $id = (int)($_POST['id'] ?? 0);
         $slug = strtolower(trim($_POST['slug'] ?? ''));
         $url = trim($_POST['url'] ?? '');
@@ -54,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!preg_match('/^[a-z0-9_-]+$/', $slug)) {
             $message = 'Slug must contain only letters, numbers, hyphens and underscores.';
             $messageType = 'error';
-        } elseif (in_array($slug, ['login', 'logout', 'redirects', 'users', 'account', 'assets', 'admin', 'api'], true)) {
+        } elseif (in_array($slug, ['login', 'logout', 'dashboard', 'redirects', 'users', 'account', 'assets', 'admin', 'api'], true)) {
             $message = 'That slug is reserved.';
             $messageType = 'error';
         } elseif (!preg_match('/^https?:\/\//i', $url)) {
@@ -173,7 +140,9 @@ if (isset($_GET['edit'])) {
 <header>
     <h1>Redirect Manager</h1>
     <nav>
+        <a href="/">Dashboard</a>
         <a href="/redirects" aria-current="page">Redirects</a>
+        <a href="/redirects/create">Create Redirect</a>
         <a href="/users">Admins</a>
         <a href="/account">Account</a>
         <a href="/logout" class="btn secondary" style="padding:0.4rem 0.8rem;">Sign out</a>
@@ -187,29 +156,14 @@ if (isset($_GET['edit'])) {
         </div>
     <?php endif; ?>
 
-    <section style="margin-bottom: 1.5rem;">
-        <h2 style="margin-top: 0;">Create Redirect</h2>
-        <form method="POST" action="/redirects">
-            <?php echo csrf_field(); ?>
-            <input type="hidden" name="action" value="create">
-            <div class="field-group">
-                <label for="slug">Slug</label>
-                <input type="text" id="slug" name="slug" required maxlength="100"
-                       placeholder="e.g. my-page" value="<?php echo h($_POST['slug'] ?? ''); ?>">
-                <div class="note">Letters, numbers, hyphens and underscores. Stored lowercase.</div>
-            </div>
-            <div class="field-group">
-                <label for="url">Destination URL</label>
-                <input type="url" id="url" name="url" required
-                       placeholder="https://example.com/page" value="<?php echo h($_POST['url'] ?? ''); ?>">
-            </div>
-            <div class="actions">
-                <button type="submit" class="btn">Create</button>
-            </div>
-        </form>
-    </section>
     <section>
-        <h2 style="margin-top: 0;">All Redirects</h2>
+        <div class="page-heading">
+            <div>
+                <h2>All redirects</h2>
+                <p class="page-subtitle">Manage, search, and monitor your short links.</p>
+            </div>
+            <a href="/redirects/create" class="btn">Create redirect</a>
+        </div>
         <form method="GET" action="/redirects" class="search-form" style="margin-bottom:1rem;">
             <input type="text" name="search" placeholder="Search slug or URL" value="<?php echo h($search); ?>">
             <button type="submit" class="btn">Search</button>
@@ -282,6 +236,7 @@ if (isset($_GET['edit'])) {
         <?php else: ?>
         <div class="empty">No redirects found.</div>
         <?php endif; ?>
+    </section>
     <?php if ($editRedirect): ?>
     <section style="margin-top:2rem;">
         <h2>Edit Redirect</h2>
@@ -331,4 +286,3 @@ document.querySelectorAll('.copy-btn').forEach(function(btn) {
 </script>
 </body>
 </html>
-    </section>

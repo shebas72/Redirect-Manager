@@ -117,6 +117,28 @@ h2 {
 
 .container > section { margin-bottom: 2rem; }
 
+.page-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+    margin-bottom: 1.6rem;
+}
+
+.page-heading h2 { margin: 0 0 0.25rem; }
+.page-subtitle { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.page-eyebrow { margin-bottom: 0.35rem; text-align: left; }
+.stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat-card { display: flex; min-height: 150px; flex-direction: column; align-items: flex-start; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(27, 45, 80, 0.045); }
+.stat-label { color: #64728a; font-size: 0.84rem; font-weight: 650; }
+.stat-value { margin: 0.55rem 0 0.15rem; color: var(--ink); font-size: 2rem; font-weight: 750; letter-spacing: -0.06em; line-height: 1.15; }
+.stat-hint { margin-top: auto; color: #8995a8; font-size: 0.78rem; }
+.panel { padding: 1.35rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; box-shadow: 0 5px 18px rgba(27, 45, 80, 0.045); }
+.panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.panel-heading h3 { margin: 0 0 0.2rem; color: var(--ink); font-size: 1.05rem; letter-spacing: -0.02em; }
+.panel > table { margin-bottom: 0; box-shadow: none; }
+.text-link { font-size: 0.88rem; font-weight: 650; white-space: nowrap; }
+
 .btn {
     display: inline-flex;
     min-height: 40px;
@@ -380,6 +402,7 @@ tbody tr:hover { background: #f8faff; }
     header nav a.btn { margin-left: auto; }
     .container { width: min(100% - 2rem, 1200px); padding-top: 1.4rem; }
     .container section > form:not(.search-form) { padding: 1.15rem; }
+    .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {
@@ -387,6 +410,10 @@ tbody tr:hover { background: #f8faff; }
     .search-form input[type="text"] { flex-basis: 100%; }
     .login-page { padding: 1.6rem 1.25rem; }
     .not-found-card { padding: 2rem 1.25rem; }
+    .page-heading { align-items: flex-start; flex-direction: column; }
+    .stats-grid { grid-template-columns: 1fr; }
+    .stat-card { min-height: 125px; }
+    .panel { padding: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
