@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'message' => 'Redirect created.',
                     'type' => 'success',
                 ];
-                header('Location: /redirects');
+                header('Location: /');
                 exit;
             } catch (PDOException $e) {
                 $message = 'That slug is already taken.';
@@ -51,18 +51,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Redirect - Redirect Manager</title>
+<title>Create Redirect - Apps Manager</title>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header>
-    <h1>Redirect Manager</h1>
+   <h1><a href="/">Apps Manager</a></h1>
     <nav>
         <a href="/">Dashboard</a>
-        <a href="/redirects">Redirects</a>
-        <a href="/redirects/create" aria-current="page">Create Redirect</a>
         <a href="/users">Admins</a>
-        <a href="/account">Account</a>
+        <a href="/account"><?php echo h(active_admin_name()); ?></a>
         <a href="/logout" class="btn secondary">Sign out</a>
     </nav>
 </header>
@@ -73,7 +71,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <h2>Create a redirect</h2>
             <p class="page-subtitle">Choose a short slug and the destination URL it should open.</p>
         </div>
-        <a href="/redirects" class="btn secondary">View all redirects</a>
+        <a href="/" class="btn secondary">Dashboard</a>
     </div>
 
     <?php if ($message): ?>
@@ -98,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
             <div class="actions">
                 <button type="submit" class="btn">Create redirect</button>
-                <a href="/redirects" class="btn secondary">Cancel</a>
+                <a href="/" class="btn secondary">Cancel</a>
             </div>
         </form>
     </section>

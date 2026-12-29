@@ -45,18 +45,16 @@ $user = current_user();
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Account - Redirect Manager</title>
+<title>Account - Apps Manager</title>
 <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 <header>
-    <h1>Redirect Manager</h1>
+   <h1><a href="/">Apps Manager</a></h1>
     <nav>
         <a href="/">Dashboard</a>
-        <a href="/redirects">Redirects</a>
-        <a href="/redirects/create">Create Redirect</a>
         <a href="/users">Admins</a>
-        <a href="/account" aria-current="page">Account</a>
+        <a href="/account" aria-current="page"><?php echo h(active_admin_name()); ?></a>
         <a href="/logout" class="btn secondary" style="padding:0.4rem 0.8rem;">Sign out</a>
     </nav>
 </header>

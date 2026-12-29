@@ -65,6 +65,15 @@ function current_user(): ?array
     return $stmt->fetch() ?: null;
 }
 
+function active_admin_name(): string
+{
+    $user = current_user();
+    if ($user !== null && trim((string)($user['name'] ?? '')) !== '') {
+        return trim((string)$user['name']);
+    }
+    return trim((string)($_SESSION['user_name'] ?? ''));
+}
+
 function is_admin_active(int $userId): bool
 {
     global $pdo;
