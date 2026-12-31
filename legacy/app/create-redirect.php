@@ -45,23 +45,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+$adminName = active_admin_name();
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Create Redirect - Apps Manager</title>
-<link rel="stylesheet" href="/assets/style.css">
+<title>Create Redirect - App manager</title>
+<link rel="stylesheet" href="/assets/style.css?v=2">
 </head>
 <body>
 <header>
-   <h1><a href="/">Apps Manager</a></h1>
+   <h1><a href="/"><img class="header-logo" src="/assets/nesma.png" alt="" width="34" height="34"><span>App manager</span></a></h1>
     <nav>
         <a href="/">Dashboard</a>
         <a href="/users">Admins</a>
-        <a href="/account"><?php echo h(active_admin_name()); ?></a>
-        <a href="/logout" class="btn secondary">Sign out</a>
+        <details class="profile-menu">
+            <summary class="profile-trigger" aria-label="Account menu for <?php echo h($adminName); ?>">
+                <span class="profile-avatar" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 21a8 8 0 0 0-16 0M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                <span class="profile-name"><?php echo h($adminName); ?></span>
+                <svg class="profile-chevron" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </summary>
+            <div class="profile-dropdown">
+                <div class="profile-dropdown-heading">
+                    <span class="profile-dropdown-label">Signed in as</span>
+                    <strong><?php echo h($adminName); ?></strong>
+                </div>
+                <a href="/account" class="profile-dropdown-link">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/><path d="M5 20a7 7 0 0 1 14 0M19 4v4m-2-2h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    Profile &amp; security
+                </a>
+                <a href="/logout" class="profile-dropdown-link profile-signout">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M10 17l5-5-5-5m5 5H3m9-9h5a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Sign out
+                </a>
+            </div>
+        </details>
     </nav>
 </header>
 
